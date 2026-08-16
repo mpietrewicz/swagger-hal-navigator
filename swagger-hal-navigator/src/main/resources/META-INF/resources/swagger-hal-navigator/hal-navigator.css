@@ -1,0 +1,95 @@
+.hal-navigator-operation-highlight {
+    outline: 3px solid #49cc90;
+    outline-offset: 3px;
+}
+
+.hal-navigator-json {
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 500px;
+    overflow: auto;
+    padding: 12px;
+    border-radius: 4px;
+    border-left: 3px solid #49cc90;
+    background-color: #f7f7f7;
+    color: #333;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 18px;
+    white-space: pre;
+}
+
+.hal-navigator-json-line {
+    min-height: 18px;
+}
+
+.hal-navigator-json-key {
+    color: #92278f;
+}
+
+.hal-navigator-json-string {
+    color: #54790d;
+}
+
+.hal-navigator-json-number, .hal-navigator-json-boolean {
+    color: #1a01cc;
+}
+
+.hal-navigator-json-null {
+    color: #808080;
+}
+
+.hal-navigator-json-punctuation, .hal-location-navigation-url {
+    color: #333;
+}
+
+.hal-navigator-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 20px;
+    padding: 0 6px;
+    border: 1px solid #147d64;
+    border-radius: 4px;
+    background-color: #e7f7f1;
+    color: #147d64;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.hal-navigator-button:disabled {
+    background-color: #eee;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.hal-navigator-json-navigation-button {
+    margin-left: 8px;
+    font-family: sans-serif;
+    vertical-align: middle;
+}
+
+.hal-location-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-left: 3px solid #49cc90;
+    background-color: #f7f7f7;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.hal-location-navigation-url {
+    overflow-wrap: anywhere;
+}
+
+.hal-location-navigation-button {
+    flex-shrink: 0;
+}
+
+ó

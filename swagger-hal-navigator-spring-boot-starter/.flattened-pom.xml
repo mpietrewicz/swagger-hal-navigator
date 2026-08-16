@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>pl.mpietrewicz.swagger</groupId>
+    <artifactId>swagger-hal-navigator-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>swagger-hal-navigator-spring-boot-starter</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <name>Swagger HAL Navigator Spring Boot Starter</name>
+  <dependencies>
+    <dependency>
+      <groupId>pl.mpietrewicz.swagger</groupId>
+      <artifactId>swagger-hal-navigator</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>pl.mpietrewicz.swagger</groupId>
+      <artifactId>swagger-hal-navigator-spring-boot-autoconfigure</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+</project>
