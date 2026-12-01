@@ -1,6 +1,4 @@
-import {LOGGER, VERSION} from './logger.js';
-
-export function createHalJsonResponseRenderer(React, {findOperationForLink, navigateToOperation}) {
+export function createHalJsonResponseRenderer(React, {NavigationButton}) {
     const element = React.createElement;
 
     function JsonIndent({depth}) {
@@ -13,34 +11,6 @@ export function createHalJsonResponseRenderer(React, {findOperationForLink, navi
         if (typeof value === 'number') return element('span', {className: 'hal-navigator-json-number'}, String(value));
         if (typeof value === 'boolean') return element('span', {className: 'hal-navigator-json-boolean'}, String(value));
         return element('span', null, JSON.stringify(value));
-    }
-
-    function NavigationButton({rel, href, link}) {
-        const operation = findOperationForLink(rel, link);
-        const label = operation
-            ? `Navigate to ${operation.method} ${operation.pathTemplate}`
-            : `No operation found for rel: ${rel}`;
-
-        return element(
-            'button',
-            {
-                type: 'button',
-                title: label,
-                disabled: !operation,
-                className: 'hal-navigator-button hal-navigator-json-navigation-button',
-                onClick: (event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    if (!operation) {
-                        LOGGER.warn(`[${VERSION}] No operation found for link:`, {rel, href, link});
-                        return;
-                    }
-                    LOGGER.log(`[${VERSION}] Navigating from href:`, {rel, href, operation});
-                    navigateToOperation(operation, href);
-                },
-            },
-            '→',
-        );
     }
 
     function renderPropertyName(propertyName) {
@@ -62,7 +32,8 @@ export function createHalJsonResponseRenderer(React, {findOperationForLink, navi
                 element(JsonIndent, {depth}),
                 renderPropertyName(propertyName),
                 element(JsonPrimitive, {value}),
-                isHref ? element(NavigationButton, {rel: linkContext.rel, href: value, link: linkContext.link}) : null,
+                isHref ? element(NavigationButton, {rel: linkContext.rel, href: value, link: linkContext.link,
+                    className: 'hal-navigator-button hal-navigator-json-navigation-button'}) : null,
                 trailingComma ? element('span', {className: 'hal-navigator-json-punctuation'}, ',') : null,
             );
         }

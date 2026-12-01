@@ -3,12 +3,14 @@ import {extractHalLinks, isHalJson, parseResponseBody} from './hal-response-pars
 import {renderLocationNavigation} from './location-navigation.js';
 import {createOperationResolver} from './operation-resolver.js';
 import {createSwaggerUiNavigator} from './swagger-ui-navigation.js';
+import {createNavigationButton} from './navigation-button.js';
 
-export function SwaggerHalNavigatorPlugin(system) {
+export function SwaggerHalNavigatorPlugin(system, configuration) {
     const React = system.React;
-    const {findOperationForLink} = createOperationResolver(system);
-    const {navigateToOperation} = createSwaggerUiNavigator();
-    const navigation = {findOperationForLink, navigateToOperation};
+    const resolver = createOperationResolver(system, configuration);
+    const navigator = createSwaggerUiNavigator(system);
+    const NavigationButton = createNavigationButton(React, {...resolver, ...navigator});
+    const navigation = {NavigationButton};
     const HalJsonResponse = createHalJsonResponseRenderer(React, navigation);
 
     return {

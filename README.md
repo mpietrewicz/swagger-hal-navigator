@@ -64,6 +64,35 @@ swagger:
 - `debug-enabled` enables the navigator's browser-console diagnostics. Add `?halNavigatorDebug=true` to the navigator
   page URL for a one-off debugging override.
 
+### Multiple OpenAPI documents
+
+To expose one navigator page with the standard Swagger UI definition selector, configure `urls`. `primary-name` is
+optional and selects the initial definition.
+
+```yaml
+swagger:
+  hal-navigator:
+    swagger-ui-assets-path: /swagger-ui
+    primary-name: balance-service
+    urls:
+      - name: person-service
+        url: /swagger/person/v3/api-docs
+      - name: balance-service
+        url: /swagger/balance/v3/api-docs
+```
+
+When `urls` is configured, it takes precedence over `openapi-url`. The navigator loads an index of all configured
+definitions in the background and caches it for the lifetime of the page. It first matches a link against the currently
+selected definition, then searches the others. If exactly one matching operation is found in another definition, clicking
+the arrow switches the Swagger UI selector, opens that operation and fills its path and query parameters. This also
+applies to `Location` links. Navigation does not execute the request.
+
+While definitions load, unresolved arrows show a loading tooltip. A failed definition does not prevent navigation to
+operations found in healthy definitions. Tooltips distinguish loading failures, missing operations and ambiguous matches;
+when multiple other definitions match, the navigator does not select one arbitrarily. Reload the page to refresh the index
+or retry failed definition loads. JSON and YAML definitions use Swagger UI's resolver and configured request/response
+interceptors.
+
 The application must already provide Swagger UI, including its browser assets, and OpenAPI operations should have stable
 `operationId` values. For Springdoc, declare them with `@Operation(operationId = "...")`; actionable HAL relations
 should use the same value.
@@ -88,8 +117,8 @@ configuration.
 - The navigator supports HAL `_links`; it does not support JSON:API `links`, Siren, or HTTP `Link` headers.
 - HAL URI templates such as `{?page,size}` are not expanded.
 - Link matching requires a corresponding OpenAPI path and works best when `rel` matches `operationId`.
-- An external link origin is not followed. Its path can be matched only against the OpenAPI document loaded by the
-  current Swagger page.
+- An external link origin is not followed. Its path is matched against the active document and configured definitions;
+  the target operation uses its Swagger UI server settings.
 - The form-filling integration relies on Swagger UI DOM selectors and controlled-input behavior. A Swagger UI upgrade
   may require updates to the navigator.
 
@@ -99,10 +128,23 @@ configuration.
   browser can load JavaScript modules.
 - If an arrow button is disabled, confirm that the HAL link has a valid `href`, its path exists in the configured
   OpenAPI document, and the relation matches an `operationId` or an available fallback rule.
+- For cross-definition navigation, include the target definition in `swagger.hal-navigator.urls`. Check the arrow's
+  tooltip for loading errors or multiple matching operations.
 - If navigation opens an operation without values, verify that the link path and query parameter names match the OpenAPI
   parameter names.
 - If HAL links are not displayed or do not match the expected Swagger operations, enable debug logging. The browser
   console then shows link-matching diagnostics, navigation actions, form-filling attempts, and warnings.
+
+## Tests
+
+Run the JavaScript resolver and navigation tests with Node.js 22.7 or later from this project directory:
+
+```text
+node --test swagger-hal-navigator/src/test/javascript/*.test.mjs
+```
+
+Run the Spring Boot starter tests and install updated browser resources into the local Maven repository with
+`mvn install`. Restart applications using the starter and reload the navigator page after an update.
 
 ## License
 

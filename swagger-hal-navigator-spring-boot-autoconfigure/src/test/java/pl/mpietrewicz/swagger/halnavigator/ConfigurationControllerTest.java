@@ -26,4 +26,19 @@ class ConfigurationControllerTest {
         assertThat(javascript).contains("\"swaggerUiAssetsPath\":\"/documentation/ui\"");
         assertThat(javascript).contains("\"debugEnabled\":true");
     }
+
+    @Test
+    void exposesMultipleOpenApiDefinitionsWhenConfigured() throws Exception {
+        var properties = new Properties();
+        var balance = new Properties.OpenApiDefinition();
+        balance.setName("balance-service");
+        balance.setUrl("/swagger/balance/v3/api-docs");
+        properties.setUrls(java.util.List.of(balance));
+        properties.setPrimaryName("balance-service");
+
+        var javascript = new ConfigurationController(properties).configuration();
+
+        assertThat(javascript).contains("\"urls\":[{\"name\":\"balance-service\",\"url\":\"/swagger/balance/v3/api-docs\"}]");
+        assertThat(javascript).contains("\"primaryName\":\"balance-service\"");
+    }
 }

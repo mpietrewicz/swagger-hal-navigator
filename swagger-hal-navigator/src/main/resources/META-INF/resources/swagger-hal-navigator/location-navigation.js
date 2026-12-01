@@ -1,5 +1,3 @@
-import {LOGGER, VERSION} from './logger.js';
-
 function getResponseProperty(response, propertyName) {
     return typeof response?.get === 'function' ? response.get(propertyName) : response?.[propertyName];
 }
@@ -22,11 +20,10 @@ function getHeaderIgnoreCase(headers, expectedName) {
     return typeof headerValue === 'string' ? headerValue : String(headerValue);
 }
 
-export function renderLocationNavigation(React, response, {findOperationForLink, navigateToOperation}) {
+export function renderLocationNavigation(React, response, {NavigationButton}) {
     const location = getHeaderIgnoreCase(getResponseProperty(response, 'headers'), 'location');
     if (!location) return null;
 
-    const operation = findOperationForLink('self', {href: location, method: 'GET'});
     const element = React.createElement;
     return element(
         'table',
@@ -49,31 +46,10 @@ export function renderLocationNavigation(React, response, {findOperationForLink,
                             'div',
                             {className: 'hal-location-navigation'},
                             element('span', {className: 'hal-location-navigation-url'}, location),
-                            element(
-                                'button',
-                                {
-                                    type: 'button',
-                                    title: operation
-                                        ? `Navigate to ${operation.method} ${operation.pathTemplate}`
-                                        : 'No GET operation found for Location',
-                                    disabled: !operation,
-                                    className: 'hal-navigator-button hal-location-navigation-button',
-                                    onClick: (event) => {
-                                        event.preventDefault();
-                                        event.stopPropagation();
-                                        if (!operation) {
-                                            LOGGER.warn(`[${VERSION}] Location could not be matched to a GET operation:`, location);
-                                            return;
-                                        }
-                                        LOGGER.log(`[${VERSION}] Navigating from Location header:`, {
-                                            location,
-                                            operation
-                                        });
-                                        navigateToOperation(operation, location);
-                                    },
-                                },
-                                '→',
-                            ),
+                            element(NavigationButton, {
+                                rel: 'self', href: location, link: {href: location, method: 'GET'},
+                                className: 'hal-navigator-button hal-location-navigation-button',
+                            }),
                         ),
                     ),
                 ),
